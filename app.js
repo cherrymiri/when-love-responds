@@ -198,13 +198,29 @@
 
     viewer.classList.add('is-open');
     viewer.setAttribute('aria-hidden', 'false');
+    keepAwake();
     setFocus(null);
     if (push) history.pushState({ work: work.id }, '', `#${work.id}`);
   }
 
+  // 작품을 보는 동안 폰 화면이 저절로 꺼지지 않게 (마이크로 부는 동안 등)
+  let wakeLock = null;
+  function keepAwake() {
+    try {
+      if (wakeLock || document.hidden || !navigator.wakeLock) return;
+      navigator.wakeLock.request('screen').then((l) => {
+        if (!current) { l.release(); return; }
+        wakeLock = l; l.addEventListener('release', () => { wakeLock = null; });
+      }).catch(() => {});
+    } catch (_) {}
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && current) keepAwake(); });
+  addEventListener('pointerdown', () => { if (current) keepAwake(); }, true);
+
   function close(fromPop) {
     if (!current) return;
     current = null;
+    try { wakeLock && wakeLock.release(); } catch (_) {}
     viewer.classList.remove('is-open');
     viewer.setAttribute('aria-hidden', 'true');
     const f = frame; frame = null;
