@@ -190,7 +190,9 @@
       }, 350);
     }, { once: true });
     const f0 = frame;
-    setTimeout(() => { if (frame === f0) { f0.classList.add('is-loaded'); } }, 9000);
+    // 작품 페이지는 사진·3D 모델까지 다 받아야 'load'가 와서 몇 초 걸림 → 기다리지 않고 0.6초 뒤 바로 보여 줌
+    // (작품 화면은 검은 배경이라, 오프닝이 준비되는 대로 자연스럽게 나타남)
+    setTimeout(() => { if (frame === f0) { f0.classList.add('is-loaded'); } }, 600);
     frame.src = work.url;
     viewer.insertBefore(frame, backBtn);
 
