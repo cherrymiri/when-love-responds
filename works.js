@@ -57,6 +57,7 @@ window.WLR_WORKS = [
     url: 'https://pragma-web-xi.vercel.app',
     image: 'pragma',
     presence: 1.04,
+    presenceMobile: 0.84,   // 휴대폰 썸네일에서만 조금 작게
   },
   {
     id: 'agape',

@@ -58,7 +58,8 @@
       const sw = it.stage.clientWidth;
       const sh = it.stage.clientHeight;
       if (!sw || !sh) return;
-      const p = it.work.presence || 1;
+      const mobile = window.matchMedia('(max-width: 820px), (max-aspect-ratio: 1/1)').matches;
+      const p = (mobile && it.work.presenceMobile) || it.work.presence || 1;
       const area = AREA * sw * sh * p * p;
       let w = Math.sqrt(area * it.ratio);
       let h = w / it.ratio;
